@@ -21,3 +21,9 @@ flowchart TB
 
 ## Verification Proof
 See [AKS Blue/Green Deployment & KQL Observability Verification Proof](docs/aks-bluegreen-kql-proof.md).
+
+## Visual Architecture
+![AKS Blue/Green Architecture](docs/architecture-diagram.png)
+
+## Verification Proof
+See [AKS Blue/Green Deployment & KQL Observability Verification Proof](docs/aks-bluegreen-kql-proof.md).
