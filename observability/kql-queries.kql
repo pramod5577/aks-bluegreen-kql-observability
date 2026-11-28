@@ -1,0 +1,17 @@
+﻿// 1. Pod Inventory & Restart Health (KubePodInventory)
+KubePodInventory
+| where TimeGenerated > ago(1h) and Namespace == "default" and Name startswith "webapp-"
+| summarize MaxRestarts = max(PodRestartCount) by Name, PodStatus, Computer
+| order by MaxRestarts desc
+
+// 2. Live NGINX Container Logs (ContainerLogV2)
+ContainerLogV2
+| where TimeGenerated > ago(1h) and PodName startswith "webapp-"
+| project TimeGenerated, PodName, ContainerName, LogMessage
+| order by TimeGenerated desc | take 50
+
+// 3. Container CPU & Memory Metrics (Perf)
+Perf
+| where TimeGenerated > ago(1h) and ObjectName == "K8SContainer"
+| where CounterName in ("cpuUsageNanoCores", "memoryRssBytes")
+| summarize AvgValue = avg(CounterValue), MaxValue = max(CounterValue) by InstanceName, CounterName
