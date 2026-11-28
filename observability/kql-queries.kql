@@ -4,10 +4,10 @@ KubePodInventory
 | summarize MaxRestarts = max(PodRestartCount) by Name, PodStatus, Computer
 | order by MaxRestarts desc
 
-// 2. Live NGINX Container Logs (ContainerLogV2)
-ContainerLogV2
-| where TimeGenerated > ago(1h) and PodName startswith "webapp-"
-| project TimeGenerated, PodName, ContainerName, LogMessage
+// 2. Live NGINX Container Logs (ContainerLog)
+ContainerLog
+| where TimeGenerated > ago(1h)
+| project TimeGenerated, Computer, ContainerID, LogEntrySource, LogEntry
 | order by TimeGenerated desc | take 50
 
 // 3. Container CPU & Memory Metrics (Perf)

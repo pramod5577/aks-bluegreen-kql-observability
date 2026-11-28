@@ -18,3 +18,6 @@ flowchart TB
     LB -.->|Cutover: slot=green| Green[webapp-green v2.0]
     LAW --> KQL[KQL: KubePodInventory / ContainerLogV2 / Perf]
 ``````
+
+## Verification Proof
+See [AKS Blue/Green Deployment & KQL Observability Verification Proof](docs/aks-bluegreen-kql-proof.md).
